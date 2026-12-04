@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: JOUW-GITHUB-NAAM/expo-site
+  repo: aiekodevos/I-AM-A-DESIGNER
   branch: main
 
 # Hier komen geüploade beelden en bestanden terecht
