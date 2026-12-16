@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "EXPO – I AM A DESIGNER",
+    "description": "I AM A DESIGNER – een expo van herontworpen AI-gegenereerde posters. Tussenruimte Berchem, 25 februari – 3 maart 2027."
+  },
+  "nav": {
+    "expo": "EXPO",
+    "contact": "CONTACT",
+    "open": "OPEN",
+    "call": "CALL",
+    "submit": "SUBMIT"
+  },
+  "links": {
+    "submit_url": "https://docs.google.com/forms/d/e/1FAIpQLSd-8Hh0F_LsYy9Sr0P91Frp407T93KsY9SIjcRSK3fP7Qz69Q/viewform",
+    "contact_email": "i.am.a.designer.externproject@gmail.com"
+  },
+  "expo": {
+    "text": "I AM A DESIGNER\nOpening Night\nThu 25 Feb 2027\n18:00 to 01:00\n\n26 Feb – 3 Mar 2027\n14:00 to 18:00\nTussenruimte Berchem\nPatriottenstraat 8-10, Berchem\n\nThe exhibition is aimed at reconstructing AI-generated posters. We invite students or recent graduates in graphic design (or other art/design related studies) to search for an AI-generated poster and redesign it using the same information. The human aspect of a poster is important to us and should be important to everyone. Show us what you got!\n\nThe vernissage is Friday the 26th of February 2027. You are welcome to come get a drink at the bar and enjoy the posters. We will also invite several DJ’s to play music inside the exhibition space. Take some friends with you and come enjoy the show!"
+  },
+  "open_call": {
+    "intro": "If you want to participate in the exhibition you have to follow the guidelines below:",
+    "steps": [
+      "Search for an AI-generated poster, or use one of our examples. If you find a different AI-generated poster we would appreciate it if you upload a picture of the original poster with your submission.",
+      "Create a unique poster using the same information as the AI-generated one. You are free to do whatever you want with your design. Just be creative!",
+      "The size of all posters is A1 in PDF format.",
+      "Use the SUBMIT button to upload your work, the deadline is 14-02-2027!",
+      "Come to the exhibition and have a drink!"
+    ],
+    "disclaimer": "Disclaimers:\nAll posters will be shown at the exhibition. But due to limited space and a limited budget not all posters will be printed. We try to print as many of them as possible. The rest of the posters will be shown on a screen in the exhibition space. (All posters submitted after the deadline will not be part of the exhibition)",
+    "download_label": "(Click To Download Content)",
+    "download_file": ""
+  },
+  "gallery": []
+}

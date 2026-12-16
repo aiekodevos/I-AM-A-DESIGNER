@@ -1,0 +1,244 @@
+/* ==========================================================
+   EXPO – I AM A DESIGNER
+   Gebouwd naar het Figma-ontwerp "EXPO_SITE"
+   Desktop: 1512 x 982  |  Mobile: 393 x 852
+   ========================================================== */
+
+@font-face {
+  font-family: "Varela Round";
+  src: url("../fonts/varela-round-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --magenta: #ff00f2;
+  --black: #000;
+  --white: #fff;
+  --grey: #d9d9d9;
+  --ease: cubic-bezier(0, 0, 0.58, 1); /* "Ease out" uit het prototype, 0.3s */
+
+  /* Desktop: 40px lettertype en 20px marge bij 1512px breed */
+  --fs: clamp(24px, 2.65vw, 40px);
+  --pad: clamp(12px, 1.32vw, 20px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--white);
+  color: var(--black);
+}
+
+body {
+  overflow: hidden; /* elke helft scrolt apart, zoals in het ontwerp */
+  /* Arial Rounded MT Bold is het ontwerplettertype. Staat het niet op het
+     toestel van de bezoeker, dan valt de site terug op Varela Round. */
+  font-family: "Arial Rounded MT Bold", "Arial Rounded MT", "Varela Round",
+    "Nunito", Arial, sans-serif;
+  font-size: var(--fs);
+  line-height: 1;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Verberg de pagina heel even tot de CMS-inhoud geladen is (voorkomt flits) */
+.js.loading .split,
+.js.loading .btn-submit {
+  visibility: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Twee helften ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.panel {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+  background: var(--white);
+}
+.panel::-webkit-scrollbar {
+  display: none;
+}
+.panel:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: -3px;
+}
+
+/* Vaste kop bovenaan elke helft: EXPO / CONTACT en OPEN / CALL */
+.panel__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* hoogte = marge + de lege eerste regel uit het ontwerp */
+  height: calc(var(--pad) + 1em);
+  padding: calc(var(--pad) - 0.14em) var(--pad) 0;
+  background: var(--white);
+}
+.panel__head > * {
+  margin: 0;
+  font: inherit;
+}
+
+.panel__body {
+  padding: 0 var(--pad) var(--pad);
+}
+
+/* ---------- Tekst ---------- */
+
+.prose {
+  margin: 0;
+  white-space: pre-line; /* lege regel in het CMS = lege regel op de site */
+  overflow-wrap: break-word;
+}
+
+.steps {
+  margin: 1em 0;
+  padding: 0 0 0 1.35em;
+  list-style: decimal outside;
+}
+.steps li {
+  padding-left: 0.1em;
+  overflow-wrap: break-word;
+}
+.steps li::marker {
+  font: inherit;
+}
+
+.prose--disclaimer {
+  margin-top: 1em;
+}
+
+/* ---------- Links ---------- */
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.link:hover,
+.link:focus-visible {
+  color: var(--magenta);
+}
+.link:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 4px;
+}
+.link[aria-disabled="true"] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.download {
+  display: inline-block;
+  margin-top: 1.2em;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Beelden in de grijze vakken ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--pad);
+  margin-top: 1.4em;
+}
+
+.tile {
+  margin: 0;
+  aspect-ratio: 348 / 495;
+  background: var(--grey);
+  overflow: hidden;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- SUBMIT-knop: vast, midden op de scheiding ---------- */
+
+.btn-submit {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--fs) * 6.03); /* 241 x 103 bij 40px lettertype */
+  height: calc(var(--fs) * 2.58);
+  font-size: calc(var(--fs) * 1.09);
+  line-height: 1;
+  color: var(--white);
+  background: var(--black);
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease);
+}
+.btn-submit:hover,
+.btn-submit:focus-visible {
+  background: var(--magenta);
+}
+.btn-submit:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* ---------- Mobiel: EXPO boven, OPEN CALL onder ---------- */
+
+@media (max-width: 800px) {
+  :root {
+    --fs: clamp(20px, 6.36vw, 30px); /* 25px bij 393px breed */
+    --pad: clamp(10px, 2.54vw, 16px);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .btn-submit {
+    width: calc(var(--fs) * 5.52); /* 138 x 59 bij 25px lettertype */
+    height: calc(var(--fs) * 2.36);
+    font-size: var(--fs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .btn-submit {
+    transition: none;
+  }
+}

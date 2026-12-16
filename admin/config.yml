@@ -1,0 +1,120 @@
+# ============================================================
+#  CMS-instellingen voor EXPO – I AM A DESIGNER
+#  (Sveltia CMS, werkt met dezelfde instellingen als Decap CMS)
+#
+#  BELANGRIJK: vervang bij "repo" hieronder JOUW-GITHUB-NAAM door je
+#  eigen GitHub-gebruikersnaam (en eventueel expo-site door de naam
+#  die je jouw repository hebt gegeven).
+# ============================================================
+
+backend:
+  name: github
+  repo: JOUW-GITHUB-NAAM/expo-site
+  branch: main
+
+# Hier komen geüploade beelden en bestanden terecht
+media_folder: uploads
+public_folder: uploads
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - name: site
+        label: Teksten en beelden
+        file: content/site.json
+        format: json
+        fields:
+          # ---------------------------------------------------
+          - label: "Beelden in de grijze vakken (OPEN CALL)"
+            name: gallery
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            hint: >-
+              Elk beeld vult één grijs vak, van links naar rechts en van boven
+              naar onder. Er zijn altijd minstens 6 vakken. Voeg je meer dan
+              6 beelden toe, dan komen er automatisch extra vakken bij. Zonder
+              beeld blijft het vak grijs.
+            fields:
+              - label: Beeld
+                name: image
+                widget: image
+                required: true
+              - label: "Beschrijving van het beeld (voor slechtzienden)"
+                name: alt
+                widget: string
+                required: false
+
+          # ---------------------------------------------------
+          - label: "EXPO (linkerhelft / bovenste helft)"
+            name: expo
+            widget: object
+            fields:
+              - label: Tekst
+                name: text
+                widget: text
+                hint: >-
+                  Wat je typt, zie je zo terug op de site. Een lege regel blijft
+                  een lege regel. Elke nieuwe regel begint op een nieuwe regel.
+
+          # ---------------------------------------------------
+          - label: "OPEN CALL (rechterhelft / onderste helft)"
+            name: open_call
+            widget: object
+            fields:
+              - label: Inleiding
+                name: intro
+                widget: text
+              - label: "Stappen (genummerde lijst)"
+                name: steps
+                widget: list
+                field:
+                  label: Stap
+                  name: step
+                  widget: text
+                hint: "De nummers 1, 2, 3 ... komen vanzelf. Je kunt stappen toevoegen, verwijderen en slepen."
+              - label: Disclaimers
+                name: disclaimer
+                widget: text
+              - label: "Tekst van de downloadlink"
+                name: download_label
+                widget: string
+              - label: "Bestand om te downloaden"
+                name: download_file
+                widget: file
+                required: false
+                hint: "Upload hier het bestand dat bezoekers krijgen als ze op de link klikken (bv. een zip of pdf met voorbeeldposters)."
+
+          # ---------------------------------------------------
+          - label: "Knoppen en links"
+            name: links
+            widget: object
+            fields:
+              - label: "SUBMIT-knop leidt naar (webadres)"
+                name: submit_url
+                widget: string
+                hint: "Het adres van je Google Form."
+              - label: "CONTACT-knop opent een mail naar"
+                name: contact_email
+                widget: string
+                hint: "Een e-mailadres, bv. naam@voorbeeld.be"
+
+          # ---------------------------------------------------
+          - label: "Koppen bovenaan"
+            name: nav
+            widget: object
+            fields:
+              - { label: "Links boven",  name: expo,    widget: string }
+              - { label: "Contact-knop", name: contact, widget: string }
+              - { label: "Rechts: eerste woord", name: open, widget: string }
+              - { label: "Rechts: tweede woord", name: call, widget: string }
+              - { label: "Submit-knop",  name: submit,  widget: string }
+
+          # ---------------------------------------------------
+          - label: "Zoekmachines en tabbladtitel"
+            name: meta
+            widget: object
+            fields:
+              - { label: "Titel van de pagina", name: title, widget: string }
+              - { label: "Korte beschrijving",  name: description, widget: text }
