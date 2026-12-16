@@ -131,7 +131,9 @@ body {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-rows: 1em 1em;
-  row-gap: 0.15em; /* Contact en Instagram staan 46px onder elkaar bij 40px tekst */
+  /* Rij 2 (Instagram) begint precies op de hoogte van de eerste regel tekst
+     (I AM A DESIGNER), dus ze staan op dezelfde baseline. */
+  row-gap: 0.13em;
   align-content: start;
 }
 .head__label {
@@ -144,6 +146,10 @@ body {
 }
 .head__right--2 {
   grid-row: 2;
+  /* wordt door js/main.js fijn afgesteld zodat Instagram exact op de baseline
+     van de eerste regel tekst staat */
+  position: relative;
+  top: var(--ig-nudge, 0px);
 }
 
 /* De tekst begint na één lege regel, zoals in het ontwerp. De koppen
@@ -277,9 +283,6 @@ body {
     grid-template-rows: 1fr 1fr;
   }
 
-  .head--expo {
-    row-gap: 0.24em; /* 31px tussen Contact en Instagram bij 25px tekst */
-  }
   .head__label {
     margin-left: 0 !important; /* EXPO staat op mobiel op x=10 */
   }
