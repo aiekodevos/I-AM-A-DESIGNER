@@ -3,7 +3,7 @@
   "use strict";
 
   var root = document.documentElement;
-  var MIN_TILES = 6; // aantal grijze vakken in het ontwerp
+  var DEFAULT_TILES = 6; // aantal grijze vakken in het ontwerp (als het CMS niets zegt)
 
   function done() {
     root.classList.remove("loading");
@@ -12,7 +12,7 @@
   var safety = setTimeout(done, 2000);
 
   // Paden uit het CMS kunnen met "/" beginnen; maak ze relatief zodat de site
-  // ook in een submap (bv. gebruiker.github.io/expo-site/) werkt.
+  // ook in een submap (bv. gebruiker.github.io/I-AM-A-DESIGNER/) werkt.
   function asset(path) {
     if (!path) return "";
     if (/^([a-z]+:)?\/\//i.test(path) || /^(data|blob):/i.test(path)) return path;
@@ -22,6 +22,11 @@
   function setText(selector, value) {
     var el = document.querySelector(selector);
     if (el && typeof value === "string") el.textContent = value;
+  }
+
+  function setHref(selector, href) {
+    var el = document.querySelector(selector);
+    if (el && href) el.setAttribute("href", href);
   }
 
   function render(c) {
@@ -38,16 +43,14 @@
 
     setText('[data-t="nav.expo"]', nav.expo);
     setText('[data-t="nav.contact"]', nav.contact);
+    setText('[data-t="nav.instagram"]', nav.instagram);
     setText('[data-t="nav.open"]', nav.open);
     setText('[data-t="nav.call"]', nav.call);
     setText('[data-t="nav.submit"]', nav.submit);
 
-    var contact = document.querySelector("[data-contact]");
-    if (contact && links.contact_email) {
-      contact.setAttribute("href", "mailto:" + links.contact_email);
-    }
-    var submit = document.querySelector("[data-submit]");
-    if (submit && links.submit_url) submit.setAttribute("href", links.submit_url);
+    if (links.contact_email) setHref("[data-contact]", "mailto:" + links.contact_email);
+    setHref("[data-instagram]", links.instagram_url);
+    setHref("[data-submit]", links.submit_url);
 
     setText('[data-t="expo.text"]', expo.text);
     setText('[data-t="open_call.intro"]', oc.intro);
@@ -81,23 +84,27 @@
       }
     }
 
-    // Grijze vakken: elk beeld vult een vak, minstens 6 vakken
+    // Grijze vakken: elk item in de lijst is één vak. Met beeld = beeld,
+    // zonder beeld = grijs vak. Meer items = meer vakken, minder items = minder vakken.
     var gal = document.querySelector("[data-gallery]");
     if (gal) {
-      var items = (Array.isArray(c.gallery) ? c.gallery : []).filter(function (g) {
-        return g && g.image;
-      });
-      var count = Math.max(MIN_TILES, items.length);
-      // altijd een even aantal, zodat het raster netjes eindigt
-      if (count % 2) count += 1;
+      var items = Array.isArray(c.gallery)
+        ? c.gallery.filter(function (g) {
+            return g !== null && typeof g === "object";
+          })
+        : null;
+      // Geen (of een lege) lijst: toon het standaard aantal grijze vakken
+      if (items && !items.length) items = null;
+      var count = items ? items.length : DEFAULT_TILES;
       gal.textContent = "";
       for (var i = 0; i < count; i++) {
         var tile = document.createElement("figure");
         tile.className = "tile";
-        if (items[i]) {
+        var item = items ? items[i] : null;
+        if (item && item.image) {
           var img = document.createElement("img");
-          img.src = asset(items[i].image);
-          img.alt = items[i].alt || "";
+          img.src = asset(item.image);
+          img.alt = item.alt || "";
           img.loading = "lazy";
           img.decoding = "async";
           tile.appendChild(img);
