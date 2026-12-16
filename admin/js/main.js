@@ -125,6 +125,60 @@
     }
   }
 
+
+  // ---------- Instagram precies op de baseline van de eerste regel ----------
+  // De koppen zweven in een eigen laag, de tekst scrolt in de kolom. Elk toestel
+  // en elke browser legt lettertypes net iets anders uit. Daarom meten we in de
+  // browser zelf waar de onderkant van de letters (de baseline) staat, en
+  // schuiven we Instagram zo dat hij exact op dezelfde lijn staat als de
+  // eerste regel tekst (I AM A DESIGNER).
+  function baselineProbe(parent, atStart) {
+    var s = document.createElement("span");
+    s.setAttribute("aria-hidden", "true");
+    s.style.cssText =
+      "display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline;pointer-events:none";
+    if (atStart && parent.firstChild) parent.insertBefore(s, parent.firstChild);
+    else parent.appendChild(s);
+    return s;
+  }
+
+  var aligning = false;
+  function alignInstagram() {
+    var ig = document.querySelector("[data-instagram]");
+    var text = document.querySelector('[data-t="expo.text"]');
+    var panel = document.getElementById("expo");
+    if (!ig || !text || !panel || aligning) return;
+    aligning = true;
+    var a = baselineProbe(text, true); // begin van de eerste regel
+    var b = baselineProbe(ig, false); // einde van "Instagram"
+    var textBase = a.getBoundingClientRect().bottom + panel.scrollTop;
+    var igBase = b.getBoundingClientRect().bottom;
+    a.parentNode.removeChild(a);
+    b.parentNode.removeChild(b);
+    var current = parseFloat(root.style.getPropertyValue("--ig-nudge")) || 0;
+    var next = current + (textBase - igBase);
+    // Alleen kleine correcties (nooit meer dan 12px) toepassen
+    if (isFinite(next) && Math.abs(next) < 12) {
+      root.style.setProperty("--ig-nudge", Math.round(next * 100) / 100 + "px");
+    }
+    aligning = false;
+  }
+
+  var alignQueued = false;
+  function queueAlign() {
+    if (alignQueued) return;
+    alignQueued = true;
+    requestAnimationFrame(function () {
+      alignQueued = false;
+      alignInstagram();
+    });
+  }
+  window.addEventListener("resize", queueAlign);
+  window.addEventListener("orientationchange", queueAlign);
+  window.addEventListener("load", queueAlign);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", queueAlign);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueAlign);
+
   fetch("content/site.json", { cache: "no-cache" })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -134,7 +188,9 @@
     .then(render)
     .catch(function () {})
     .then(function () {
+      alignInstagram();
       clearTimeout(safety);
       done();
+      queueAlign();
     });
 })();

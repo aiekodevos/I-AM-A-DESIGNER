@@ -146,6 +146,10 @@ body {
 }
 .head__right--2 {
   grid-row: 2;
+  /* wordt door js/main.js fijn afgesteld zodat Instagram exact op de baseline
+     van de eerste regel tekst staat */
+  position: relative;
+  top: var(--ig-nudge, 0px);
 }
 
 /* De tekst begint na één lege regel, zoals in het ontwerp. De koppen
