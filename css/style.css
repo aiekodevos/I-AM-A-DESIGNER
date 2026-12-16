@@ -2,18 +2,18 @@
    EXPO – I AM A DESIGNER
    Gebouwd naar het Figma-ontwerp "EXPO_SITE"
    Desktop: 1512 x 982  |  Mobile: 393 x 852
+
+   Lettertype: Helvetica Bold (overal)
    ========================================================== */
 
-@font-face {
-  font-family: "Varela Round";
-  src: url("../fonts/varela-round-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --magenta: #ff00f2;
+  /* Verander hier het lettertype voor de hele site.
+     Helvetica staat op Mac en iPhone. Op Windows en Android wordt het
+     bijna identieke Arial gebruikt. */
+  --font: Helvetica, "Helvetica Neue", Arial, "Liberation Sans", Arimo,
+    sans-serif;
+
+  --pink: #ea76b4; /* hoverkleur uit het ontwerp */
   --black: #000;
   --white: #fff;
   --grey: #d9d9d9;
@@ -22,6 +22,7 @@
   /* Desktop: 40px lettertype en 20px marge bij 1512px breed */
   --fs: clamp(24px, 2.65vw, 40px);
   --pad: clamp(12px, 1.32vw, 20px);
+  --shadow-blur: 20px; /* schaduw tussen de twee kolommen */
 }
 
 *,
@@ -40,13 +41,11 @@ body {
 
 body {
   overflow: hidden; /* elke helft scrolt apart, zoals in het ontwerp */
-  /* Arial Rounded MT Bold is het ontwerplettertype. Staat het niet op het
-     toestel van de bezoeker, dan valt de site terug op Varela Round. */
-  font-family: "Arial Rounded MT Bold", "Arial Rounded MT", "Varela Round",
-    "Nunito", Arial, sans-serif;
+  font-family: var(--font);
   font-size: var(--fs);
   line-height: 1;
-  font-weight: 400;
+  font-weight: 700; /* Bold, overal */
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -68,7 +67,8 @@ body {
 
 /* ---------- Twee helften ---------- */
 
-.split {
+.split,
+.heads {
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 100vh;
@@ -88,30 +88,68 @@ body {
   display: none;
 }
 .panel:focus-visible {
-  outline: 3px solid var(--magenta);
+  outline: 3px solid var(--pink);
   outline-offset: -3px;
 }
 
-/* Vaste kop bovenaan elke helft: EXPO / CONTACT en OPEN / CALL */
-.panel__head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  /* hoogte = marge + de lege eerste regel uit het ontwerp */
-  height: calc(var(--pad) + 1em);
-  padding: calc(var(--pad) - 0.14em) var(--pad) 0;
-  background: var(--white);
-}
-.panel__head > * {
-  margin: 0;
-  font: inherit;
+/* EXPO ligt boven OPEN CALL en werpt een lichte schaduw op de scheiding */
+.panel--expo {
+  z-index: 3;
+  box-shadow: 0 4px var(--shadow-blur) rgba(0, 0, 0, 0.25);
 }
 
+/* ---------- Koppen: zweven boven de tekst, GEEN witte balk ----------
+   Links:  EXPO ........ Contact
+                         Instagram
+   Rechts: OPEN CALL
+   De koppen staan in een eigen laag boven beide kolommen (en boven de
+   schaduw). Scrol je, dan loopt de tekst er gewoon onderdoor, zoals in
+   het ontwerp. */
+.heads {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  pointer-events: none; /* klikken en scrollen gaan door naar de kolommen */
+}
+.heads a {
+  pointer-events: auto; /* alleen de links blijven klikbaar */
+}
+
+.head {
+  padding: calc(var(--pad) - 0.13em) var(--pad) 0; /* bovenkant van de hoofdletters op 20px */
+}
+.head > *,
+.head__title {
+  margin: 0;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.head--expo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1em 1em;
+  row-gap: 0.15em; /* Contact en Instagram staan 46px onder elkaar bij 40px tekst */
+  align-content: start;
+}
+.head__label {
+  margin-left: -0.075em !important; /* EXPO staat in het ontwerp op x=17 */
+}
+.head__right {
+  grid-column: 2;
+  justify-self: end;
+  text-align: right;
+}
+.head__right--2 {
+  grid-row: 2;
+}
+
+/* De tekst begint na één lege regel, zoals in het ontwerp. De koppen
+   staan in die lege ruimte. */
 .panel__body {
-  padding: 0 var(--pad) var(--pad);
+  padding: calc(var(--pad) + 1em) var(--pad) var(--pad);
 }
 
 /* ---------- Tekst ---------- */
@@ -148,10 +186,10 @@ body {
 }
 .link:hover,
 .link:focus-visible {
-  color: var(--magenta);
+  color: var(--pink);
 }
 .link:focus-visible {
-  outline: 2px solid var(--magenta);
+  outline: 2px solid var(--pink);
   outline-offset: 4px;
 }
 .link[aria-disabled="true"] {
@@ -159,9 +197,13 @@ body {
   pointer-events: none;
 }
 
+/* "(Click To Download Content)" staat in het midden */
 .download {
-  display: inline-block;
-  margin-top: 1.2em;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2em auto 0;
+  text-align: center;
   overflow-wrap: break-word;
 }
 
@@ -209,7 +251,7 @@ body {
 }
 .btn-submit:hover,
 .btn-submit:focus-visible {
-  background: var(--magenta);
+  background: var(--pink);
 }
 .btn-submit:focus-visible {
   outline: 3px solid var(--black);
@@ -222,6 +264,7 @@ body {
   :root {
     --fs: clamp(20px, 6.36vw, 30px); /* 25px bij 393px breed */
     --pad: clamp(10px, 2.54vw, 16px);
+    --shadow-blur: 10px;
   }
 
   .split {
@@ -229,10 +272,35 @@ body {
     grid-template-rows: 1fr 1fr;
   }
 
+  .heads {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .head--expo {
+    row-gap: 0.24em; /* 31px tussen Contact en Instagram bij 25px tekst */
+  }
+  .head__label {
+    margin-left: 0 !important; /* EXPO staat op mobiel op x=10 */
+  }
+
+  /* OPEN links, CALL rechts, zoals in het mobiele ontwerp */
+  .head__title {
+    display: flex;
+    justify-content: space-between;
+  }
+
   .btn-submit {
     width: calc(var(--fs) * 5.52); /* 138 x 59 bij 25px lettertype */
     height: calc(var(--fs) * 2.36);
     font-size: var(--fs);
+  }
+
+  /* De SUBMIT-knop hangt over de onderkant van de bovenste helft.
+     Extra ruimte onderaan: scrol je helemaal naar beneden, dan staat de
+     laatste regel boven de knop en niet erachter. */
+  .panel--expo .panel__body {
+    padding-bottom: calc(var(--fs) * 1.18 + var(--pad) * 2.5);
   }
 }
 
