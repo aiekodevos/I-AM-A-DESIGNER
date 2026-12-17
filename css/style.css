@@ -3,15 +3,24 @@
    Gebouwd naar het Figma-ontwerp "EXPO_SITE"
    Desktop: 1512 x 982  |  Mobile: 393 x 852
 
-   Lettertype: Helvetica Bold (overal)
+   Lettertype: Arial Rounded MT Bold (afgerond), overal
    ========================================================== */
+
+@font-face {
+  font-family: "Varela Round";
+  src: url("../fonts/varela-round-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Verander hier het lettertype voor de hele site.
-     Helvetica staat op Mac en iPhone. Op Windows en Android wordt het
-     bijna identieke Arial gebruikt. */
-  --font: Helvetica, "Helvetica Neue", Arial, "Liberation Sans", Arimo,
-    sans-serif;
+     Arial Rounded MT Bold staat op Mac, iPhone, iPad en op Windows met
+     Office. Staat het niet op het toestel van de bezoeker, dan valt de
+     site terug op Varela Round, dat bij de site zit (map fonts). */
+  --font: "Arial Rounded MT Bold", "Arial Rounded MT", "Varela Round",
+    "Nunito", Arial, sans-serif;
 
   --pink: #ea76b4; /* hoverkleur uit het ontwerp */
   --black: #000;
@@ -44,7 +53,8 @@ body {
   font-family: var(--font);
   font-size: var(--fs);
   line-height: 1;
-  font-weight: 700; /* Bold, overal */
+  font-weight: 400; /* "Arial Rounded MT Bold" is zelf al vet; 400 voorkomt dubbel vet */
+  font-synthesis: none;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
